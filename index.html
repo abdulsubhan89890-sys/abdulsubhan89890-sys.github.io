@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Abdul — Creative Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101010;
+  --panel: #181818;
+  --text: #eeeae2;
+  --muted: #88847e;
+  --line: #30302e;
+  --accent: #c4a77d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,16,16,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 19px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+nav a:hover { color: var(--accent); }
+
+.menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-size: 25px;
+}
+
+.hero {
+  max-width: 1100px;
+  min-height: 580px;
+  padding: 125px 6% 100px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(54px, 10vw, 105px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.hero p {
+  max-width: 440px;
+  color: var(--muted);
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+.hero-link {
+  margin-top: 35px;
+  width: fit-content;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+section {
+  max-width: 1100px;
+  padding: 90px 6%;
+  margin: auto;
+  border-top: 1px solid var(--line);
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+.number {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 55px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.card small {
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin-top: 30px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.arrow {
+  text-align: right;
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.about-content {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-top: 25px;
+}
+
+.contact-line {
+  margin-top: 30px;
+  display: inline-block;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 6%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:650px) {
+  nav { padding: 16px 6%; }
+  .menu { display: block; }
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: #151515;
+    padding: 25px 6%;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+  nav ul.show { display: flex; }
+  .hero { min-height: 510px; padding-top: 90px; }
+  .hero h1 { letter-spacing: -2px; }
+  section { padding-top: 70px; padding-bottom: 70px; }
+  .grid { grid-template-columns: 1fr; }
+  .section-note { display: none; }
+  .card { min-height: 180px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a href="#home" class="logo">A.</a>
+  <button class="menu" onclick="document.querySelector('nav ul').classList.toggle('show')">☰</button>
+  <ul>
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#work">WORK</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <div class="eyebrow">A PERSONAL CREATIVE ARCHIVE</div>
+  <h1>A world<br>of <em>my own.</em></h1>
+  <p>
+    Stories waiting to be told. Films waiting to be made.
+    Ideas that deserve a place somewhere.
+  </p>
+  <a class="hero-link" href="#work">EXPLORE MY WORLD ↘</a>
+</div>
+
+<section id="work">
+  <div class="section-top">
+    <div>
+      <div class="number">01 / THE COLLECTION</div>
+      <h2>What I create.</h2>
+    </div>
+    <div class="section-note">AN ONGOING ARCHIVE</div>
+  </div>
+
+  <div class="grid">
+    <a href="#writing" class="card">
+      <div>
+        <small>01 — WORDS</small>
+        <h3>Writing</h3>
+        <p>Stories, novels, characters and worlds.</p>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <a href="#cinema" class="card">
+      <div>
+        <small>02 — MOVING IMAGES</small>
+        <h3>Cinema</h3>
+        <p>Film ideas, visual storytelling and projects.</p>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <a href="#design" class="card">
+      <div>
+        <small>03 — VISUALS</small>
+        <h3>Design</h3>
+        <p>Posters, graphics and visual experiments.</p>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <a href="#ideas" class="card">
+      <div>
+        <small>04 — EVERYTHING ELSE</small>
+        <h3>Ideas</h3>
+        <p>Thoughts, concepts and unfinished projects.</p>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="number">02 / THE WRITTEN WORD</div>
+  <h2>Writing.</h2>
+  <p class="about-content">
+    Every story begins somewhere. This is where my fictional
+    worlds, characters, novels and written experiments will live.
+    More coming soon.
+  </p>
+</section>
+
+<section id="cinema">
+  <div class="number">03 / THE MOVING IMAGE</div>
+  <h2>Cinema.</h2>
+  <p class="about-content">
+    A space for film concepts, filmmaking experiments,
+    documentary ideas and stories told through images.
+    More coming soon.
+  </p>
+</section>
+
+<section id="design">
+  <div class="number">04 / THE VISUAL WORLD</div>
+  <h2>Design.</h2>
+  <p class="about-content">
+    Posters, graphics, visual experiments and other
+    things made out of curiosity.
+    More coming soon.
+  </p>
+</section>
+
+<section id="ideas">
+  <div class="number">05 / THE NOTEBOOK</div>
+  <h2>Ideas.</h2>
+  <p class="about-content">
+    Not every idea needs to become something immediately.
+    This is a home for the ones worth keeping.
+    More coming soon.
+  </p>
+</section>
+
+<section id="about">
+  <div class="number">06 / THE PERSON BEHIND IT</div>
+  <h2>About me.</h2>
+  <p class="about-content">
+    I'm Abdul. A curious mind interested in storytelling,
+    cinema, creativity and exploring different ways to
+    bring ideas into the world.
+    This website is my personal archive — a place to collect
+    what I make and document what I discover.
+  </p>
+</section>
+
+<section id="contact">
+  <div class="number">07 / GET IN TOUCH</div>
+  <h2>Let's connect.</h2>
+  <p class="about-content">
+    Have something to say or an interesting idea to share?
+    I'd like to hear from you.
+  </p>
+  <a class="contact-line" href="mailto:YOUR-EMAIL-HERE">
+    GET IN TOUCH ↗
+  </a>
+</section>
+</main>
+
+<footer>
+  ABDUL'S CREATIVE ARCHIVE · EST. 2026
+</footer>
+
+</body>
+</html>
